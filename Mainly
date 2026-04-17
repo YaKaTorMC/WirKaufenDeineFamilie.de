@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WirKaufenDeineFamilie.de</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 max-w-md w-full text-center">
+    <h1 class="text-2xl font-bold mb-4">WirKaufenDeineFamilie.de</h1>
+    <p class="text-gray-500 mb-6">Lade ein Bild hoch und erhalte ein Angebot 💸</p>
+
+    <input id="fileInput" type="file" accept="image/*" class="mb-4 w-full" />
+
+    <button onclick="generatePrice()" class="bg-black text-white px-4 py-2 rounded-xl w-full hover:bg-gray-800 transition">
+      Angebot berechnen
+    </button>
+
+    <div id="result" class="mt-6 text-xl font-semibold text-green-600"></div>
+  </div>
+
+  <script>
+    function generatePrice() {
+      const fileInput = document.getElementById('fileInput');
+      const result = document.getElementById('result');
+
+      if (!fileInput.files.length) {
+        result.innerText = 'Bitte wähle zuerst ein Bild aus.';
+        result.classList.remove('text-green-600');
+        result.classList.add('text-red-500');
+        return;
+      }
+
+      const randomAmount = Math.floor(Math.random() * 10000) + 100;
+      result.innerText = `Angebot: ${randomAmount}€`;
+      result.classList.remove('text-red-500');
+      result.classList.add('text-green-600');
+    }
+  </script>
+
+</body>
+</html>
